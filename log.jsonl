@@ -1,1 +1,2 @@
 {"n": 1, "op": "add-shelf", "shelf": "api", "opened": true, "state": "done", "date": "2026-12-28"}
+{"n": 2, "op": "add-shelf", "shelf": "data", "opened": true, "state": "done", "date": "2026-12-28"}

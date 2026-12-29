@@ -105,7 +105,7 @@ shelves:
       The read-only JSON API at /api/: the front desk's index files, every record's JSON from the rooms
       (/api/v1/records/<id>.json) and the address index (/api/v1/where/, /api/v1/parts.json). Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    status: open
   - name: data
     kind: generated
     serves: /data/
