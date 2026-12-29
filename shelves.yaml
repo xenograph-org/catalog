@@ -114,7 +114,7 @@ shelves:
       The JSON under /data/ (events, collections, claims, topics, timelines, media list) from the front desk and the
       rooms. Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    status: open
   - name: records
     kind: generated
     serves: /records/
