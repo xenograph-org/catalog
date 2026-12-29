@@ -50,7 +50,7 @@ jobs:
           tail -4 "$GITHUB_OUTPUT"
       - name: Install the toolkit (pinned release)
         if: steps.stacks.outputs.new == 'yes'
-        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.1"
+        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.2"
       - name: Get the records
         if: steps.stacks.outputs.new == 'yes'
         run: |
@@ -60,6 +60,27 @@ jobs:
       - name: Rebuild the catalog and check it against the records
         if: steps.stacks.outputs.new == 'yes'
         run: |
+          cp -r cards ../cards-before
+          library catalog build --shelves shelves.yaml --stacks ufo-records=../stacks --out .
+          # an ID is never dropped: a record that left the records gets a notice at its address until the librarian
+          # logs which record replaced it (a later merge-ids line for the same ID wins)
+          python - <<'EOF'
+          import datetime, json
+          from xenograph_library.catalog import core
+          read = lambda d: {c["id"]: c for c, _f, _n in core.read_cards(d)[0]}
+          import os, shutil
+          os.makedirs("../before"); shutil.move("../cards-before", "../before/cards")
+          old, new = read("../before"), read(".")
+          gone = sorted(i for i in old if i not in new)
+          print(len(gone), "IDs are no longer in the records:", *gone[:50])
+          if gone:
+              assert len(gone) <= 500, "more than 500 records left at once: look before publishing"
+              n = max(json.loads(x)["n"] for x in open("log.jsonl", encoding="utf-8") if x.strip()) + 1
+              line = {"n": n, "op": "withdraw", "ids": gone, "state": "done", "date": datetime.date.today().isoformat(),
+                      "reason": "no longer in the records (automatic; replace with a merge if another record took over)",
+                      "cards": {i: {"type": old[i]["type"], "title": "A record that was merged or removed", "topics": old[i]["topics"]} for i in gone}}
+              open("log.jsonl", "a", encoding="utf-8").write(json.dumps(line, ensure_ascii=False) + "\n")
+          EOF
           library catalog build --shelves shelves.yaml --stacks ufo-records=../stacks --out .
           library catalog check . --stacks ufo-records=../stacks
       - name: Commit

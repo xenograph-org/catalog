@@ -1,7 +1,8 @@
 {
  "address_shards": 256,
  "by_status": {
-  "live": 66764
+  "live": 66764,
+  "merged": 143
  },
  "by_type": {
   "analysis": 20386,
@@ -18,7 +19,7 @@
   "topic": 8
  },
  "card_shards": 256,
- "cards": 66764,
+ "cards": 66907,
  "format": 1,
  "shelves": {
   "api": {
@@ -101,5 +102,5 @@
    "records": 891
   }
  },
- "toolkit": "0.2.1"
+ "toolkit": "0.2.2"
 }
