@@ -50,7 +50,7 @@ jobs:
           tail -4 "$GITHUB_OUTPUT"
       - name: Install the toolkit (pinned release)
         if: steps.stacks.outputs.new == 'yes'
-        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.5"
+        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.6"
       - name: Get the records
         if: steps.stacks.outputs.new == 'yes'
         run: |
