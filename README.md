@@ -24,7 +24,7 @@ repositories (`api`, `data`, `records`).
 Generated files are never edited by hand. To rebuild after the records change:
 
 ```sh
-pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.2"
+pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.3"
 library catalog build --shelves shelves.yaml --stacks ufo-records=<checkout of the stacks> --out .
 library catalog check . --stacks ufo-records=<checkout of the stacks>      # must say 0 problems
 ```
