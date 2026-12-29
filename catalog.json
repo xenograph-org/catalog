@@ -21,6 +21,24 @@
  "cards": 66211,
  "format": 1,
  "shelves": {
+  "api": {
+   "estimated": true,
+   "kind": "generated",
+   "mb": 297.9,
+   "records": 66211
+  },
+  "data": {
+   "estimated": true,
+   "kind": "generated",
+   "mb": 201.9,
+   "records": 66211
+  },
+  "records": {
+   "estimated": true,
+   "kind": "generated",
+   "mb": 50.3,
+   "records": 66211
+  },
   "ufo-1940s": {
    "estimated": true,
    "kind": "room",
@@ -83,5 +101,5 @@
    "records": 887
   }
  },
- "toolkit": "0.1.0"
+ "toolkit": "0.2.0"
 }

@@ -5,15 +5,18 @@ the small address index that permanent addresses, the search box and the MCP ser
 address (`https://xenograph.org/records/<id>/`) never names a repository; this catalog decides where it leads.
 
 This edition describes the archive's `main` at release v0.247.0: **66,211 cards**, all live, one stacks shelf
-(`ufo-records`, today the present public repository) and nine planned reading rooms.
+(`ufo-records`, today the present public repository), nine planned reading rooms and three planned generated
+repositories (`api`, `data`, `records`).
 
 ## Files
 
 | File | Written by | What |
 |---|---|---|
-| `shelves.yaml` | hand (or the stage 2 commands) | every repository: name, kind, topic, what belongs there, rule, limit, status |
+| `shelves.yaml` | hand (or the librarian commands) | every repository: name, kind, topic, what belongs there, rule, limit, status |
 | `pins.yaml` | hand | records placed by hand, against the rule (none yet) |
-| `log.jsonl` | hand (or the stage 2 commands) | the move log, one line per step (empty: nothing has moved yet) |
+| `log.jsonl` | the librarian commands | the move log, one line per step (empty: nothing has moved yet) |
+| `reservations/<key>.json` | `library reserve` / `release` | a case reserved before it is written: `key`, `holder` (a neutral label), `since`, `expires` |
+| `wants/want-<slug>.json` | `library wants add` / `close` | what the archive still needs: `kind` (pages, source, case, check, other), `title`, `about`, `status` |
 | `cards/<shard>.jsonl` | `library catalog build` | one card per record, 256 shards |
 | `where/parts.json`, `where/<shard>.json` | `library catalog build` | the address index, 256 shards |
 | `catalog.json` | `library catalog build` | counts, the stacks commit the cards come from, measured and estimated sizes |
@@ -21,7 +24,7 @@ This edition describes the archive's `main` at release v0.247.0: **66,211 cards*
 Generated files are never edited by hand. To rebuild after the records change:
 
 ```sh
-pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.1.0"
+pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.0"
 library catalog build --shelves shelves.yaml --stacks ufo-records=<checkout of the stacks> --out .
 library catalog check . --stacks ufo-records=<checkout of the stacks>      # must say 0 problems
 ```
@@ -78,11 +81,31 @@ The room build reads it directly: `library build site --split-index where --part
 - Room sizes in `catalog.json` are estimates (average page bytes per record type, marked `estimated`) until a room
   is built and measured. The alarm is at 700 MB, the limit 1,000 MB (GitHub Pages allows 1 GB per site).
 
+## Generated repositories
+
+Shelves of kind `generated` are built from the others and served as project sites under the root address, so
+`/api/...` and `/data/...` keep their addresses without a server in front: `api` (the JSON API, with every record's
+JSON and the address index), `data` (the JSON under `/data/`) and `records` (the pages at `/records/<id>/`: forwarding
+pages to the rooms, withdrawn notices, merged forwarders). Each has `serves: /<name>/`, `from` and a limit like a
+room's. `catalog.json` estimates their size (api about 4,500 bytes per live card, data about 3,050, records about
+760); at that rate `api` reaches its 700 MB alarm at about 155,000 records and `data` at about 229,000. When they are
+open, `where/parts.json` names them (`generated`) and rooms stop relinking `/api/` and `/data/` links. No room or
+generated repository may be named like a folder of the front desk.
+
+## Reservations
+
+Before a case is written up, `library reserve --date 1966-03-20 --place "Dexter, Michigan" --holder <branch> --apply`
+commits a file in `reservations/`; push it at once. Two reservations of the same case made at the same time add the
+same new file, so the second push is refused and its rebase stops on the conflict: whoever pushed second picks
+another case. A reservation expires after 14 days unless its holder reserves the case again; `library release` removes it when the work is merged.
+
 ## Checks
 
 `library catalog check .` (and the `check` workflow) finds: an ID in two places (or two IDs sharing one address); a
 card without a record and a record without a card (with `--stacks`); a card that differs from its record; a shelf
 over its limit (a warning at its alarm); a pin or a log line naming an unknown record or shelf; a pin the cards do not
-follow; cards in the wrong shard or out of order; an address index or summary that does not match the cards.
+follow; cards in the wrong shard or out of order; an address index or summary that does not match the cards; a
+generated shelf whose `serves` is not `/<name>/`; a room or generated shelf named like a front-desk folder;
+reservations that expired or name the same case twice; wants in the wrong form or about unknown records.
 
 Licence: CC BY 4.0, like the records ([LICENSE](LICENSE)).
