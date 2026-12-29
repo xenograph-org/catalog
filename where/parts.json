@@ -5,55 +5,55 @@
    "name": "ufo-early",
    "topic": "ufo",
    "base": "/ufo-early/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1940s",
    "topic": "ufo",
    "base": "/ufo-1940s/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1950-1953",
    "topic": "ufo",
    "base": "/ufo-1950-1953/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1954-1959",
    "topic": "ufo",
    "base": "/ufo-1954-1959/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1960-1965",
    "topic": "ufo",
    "base": "/ufo-1960-1965/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1966-1969",
    "topic": "ufo",
    "base": "/ufo-1966-1969/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-1970-1999",
    "topic": "ufo",
    "base": "/ufo-1970-1999/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-2000s",
    "topic": "ufo",
    "base": "/ufo-2000s/",
-   "status": "planned"
+   "status": "open"
   },
   {
    "name": "ufo-shared",
    "topic": "ufo",
    "base": "/ufo-shared/",
-   "status": "planned"
+   "status": "open"
   }
  ],
  "shards": 256,

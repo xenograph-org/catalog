@@ -1,0 +1,72 @@
+name: update
+
+# Keeps the catalog up to date with the records: when the stacks repository has a newer release than the one the
+# catalog was built from, the cards and the address index are rebuilt, checked against the records and committed here.
+# The rooms, the front desk and the generated repositories look for a new catalog every hour and publish it.
+# Only this repository's own token is used.
+
+on:
+  schedule:
+    - cron: "8 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # One stacks shelf today (ufo-records).
+      - name: Is there a newer release?
+        id: stacks
+        run: |
+          pip install pyyaml
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, subprocess, yaml
+          url = next(s for s in yaml.safe_load(open("shelves.yaml"))["shelves"] if s["name"] == "ufo-records")["repository"].rstrip("/")
+          have = json.load(open("catalog.json"))["shelves"]["ufo-records"]["commit"]
+          tags = {}
+          for line in subprocess.run(["git", "ls-remote", "--tags", url + ".git"], check=True, capture_output=True, text=True).stdout.splitlines():
+              sha, ref = line.split("\t")
+              name = ref.removeprefix("refs/tags/")
+              tags[name.removesuffix("^{}")] = sha if name.endswith("^{}") or name not in tags else tags[name]
+          vers = sorted((tuple(int(x) for x in t[1:].split(".")), t) for t in tags if t[:1] == "v" and all(x.isdigit() for x in t[1:].split(".")) and t.count(".") == 2)
+          tag = vers[-1][1]
+          print(f"url={url}")
+          print(f"tag={tag}")
+          print(f"commit={tags[tag]}")
+          print(f"new={'yes' if tags[tag] != have else 'no'}")
+          EOF
+          tail -4 "$GITHUB_OUTPUT"
+      - name: Install the toolkit (pinned release)
+        if: steps.stacks.outputs.new == 'yes'
+        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.1"
+      - name: Get the records
+        if: steps.stacks.outputs.new == 'yes'
+        run: |
+          git init -q ../stacks
+          git -C ../stacks fetch -q --depth 1 "${{ steps.stacks.outputs.url }}.git" "${{ steps.stacks.outputs.commit }}"
+          git -C ../stacks checkout -q FETCH_HEAD
+      - name: Rebuild the catalog and check it against the records
+        if: steps.stacks.outputs.new == 'yes'
+        run: |
+          library catalog build --shelves shelves.yaml --stacks ufo-records=../stacks --out .
+          library catalog check . --stacks ufo-records=../stacks
+      - name: Commit
+        if: steps.stacks.outputs.new == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Catalog of the records at ${{ steps.stacks.outputs.tag }}"
+          git push

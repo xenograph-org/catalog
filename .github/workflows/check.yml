@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the toolkit (pinned release)
-        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.0"
+        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.2.1"
       - name: Check the catalog on its own
         run: library catalog check .
       # One stacks shelf today (ufo-records). Add a checkout step per stacks shelf when there are more.

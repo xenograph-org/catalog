@@ -1,3 +1,12 @@
 {"n": 1, "op": "add-shelf", "shelf": "api", "opened": true, "state": "done", "date": "2026-12-28"}
 {"n": 2, "op": "add-shelf", "shelf": "data", "opened": true, "state": "done", "date": "2026-12-28"}
 {"n": 3, "op": "add-shelf", "shelf": "records", "opened": true, "state": "done", "date": "2026-12-28"}
+{"n": 4, "op": "add-shelf", "shelf": "ufo-early", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 5, "op": "add-shelf", "shelf": "ufo-1940s", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 6, "op": "add-shelf", "shelf": "ufo-1950-1953", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 7, "op": "add-shelf", "shelf": "ufo-1954-1959", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 8, "op": "add-shelf", "shelf": "ufo-1960-1965", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 9, "op": "add-shelf", "shelf": "ufo-1966-1969", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 10, "op": "add-shelf", "shelf": "ufo-1970-1999", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 11, "op": "add-shelf", "shelf": "ufo-2000s", "opened": true, "state": "done", "date": "2026-12-29"}
+{"n": 12, "op": "add-shelf", "shelf": "ufo-shared", "opened": true, "state": "done", "date": "2026-12-29"}

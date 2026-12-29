@@ -40,63 +40,72 @@ shelves:
     holds: Pages of UFO events that began up to 1939, and of the records that follow them.
     rule: {to: "1939"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-early
+    status: open
   - name: ufo-1940s
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1940-1949, and of the records that follow them.
     rule: {from: "1940", to: "1949"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1940s
+    status: open
   - name: ufo-1950-1953
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1950-1953, and of the records that follow them.
     rule: {from: "1950", to: "1953"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1950-1953
+    status: open
   - name: ufo-1954-1959
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1954-1959, and of the records that follow them.
     rule: {from: "1954", to: "1959"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1954-1959
+    status: open
   - name: ufo-1960-1965
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1960-1965, and of the records that follow them.
     rule: {from: "1960", to: "1965"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1960-1965
+    status: open
   - name: ufo-1966-1969
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1966-1969, and of the records that follow them.
     rule: {from: "1966", to: "1969"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1966-1969
+    status: open
   - name: ufo-1970-1999
     kind: room
     topic: ufo
     holds: Pages of UFO events that began 1970-1999, and of the records that follow them.
     rule: {from: "1970", to: "1999"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-1970-1999
+    status: open
   - name: ufo-2000s
     kind: room
     topic: ufo
     holds: Pages of UFO events that began in 2000 or later, and of the records that follow them.
     rule: {from: "2000"}
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-2000s
+    status: open
   - name: ufo-shared
     kind: room
     topic: ufo
     holds: Pages of the UFO hubs (collections, claims, topics, sources) and of undated records.
     rule: shared
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    repository: https://github.com/xenograph-org/ufo-shared
+    status: open
   - name: api
     kind: generated
     serves: /api/
@@ -105,6 +114,7 @@ shelves:
       The read-only JSON API at /api/: the front desk's index files, every record's JSON from the rooms
       (/api/v1/records/<id>.json) and the address index (/api/v1/where/, /api/v1/parts.json). Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
+    repository: https://github.com/xenograph-org/api
     status: open
   - name: data
     kind: generated
@@ -114,6 +124,7 @@ shelves:
       The JSON under /data/ (events, collections, claims, topics, timelines, media list) from the front desk and the
       rooms. Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
+    repository: https://github.com/xenograph-org/data
     status: open
   - name: records
     kind: generated
@@ -123,6 +134,7 @@ shelves:
       The pages at /records/<id>/: a forwarding page to the record's room for every live record without a page of its
       own on the front desk, the notice of withdrawn records and the forwarders of merged ones. Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
+    repository: https://github.com/xenograph-org/records
     status: open
   - name: xenograph-org.github.io
     kind: front
