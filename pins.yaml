@@ -1,0 +1,7 @@
+# Hand-placed records: exceptions to the partition rule, kept here so the rule itself stays the same.
+# Each pin: id (a record with a card), room (a room shelf of the record's topic), reason; optional topics (extra
+# topics the record carries besides its stacks' topic). `library catalog check` refuses a pin that names an unknown
+# record or shelf, and a pin the cards do not follow.
+#
+#   - {id: col-project-blue-book, room: ufo-shared, reason: "..."}
+pins: []

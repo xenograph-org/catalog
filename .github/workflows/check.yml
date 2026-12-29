@@ -1,0 +1,45 @@
+name: check
+
+# Runs `library catalog check` with the pinned toolkit: first on the catalog alone (seconds: cards, shards, address
+# index, pins, log, shelf limits), then against the records of the stacks commit the catalog was built from
+# (catalog.json names it), so a card without a record or a record without a card is found.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the toolkit (pinned release)
+        run: pip install "xenograph-library @ git+https://github.com/xenograph-org/core@v0.1.0"
+      - name: Check the catalog on its own
+        run: library catalog check .
+      # One stacks shelf today (ufo-records). Add a checkout step per stacks shelf when there are more.
+      - name: Find the stacks commit the catalog was built from
+        id: stacks
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, yaml
+          shelf = next(s for s in yaml.safe_load(open("shelves.yaml"))["shelves"] if s["name"] == "ufo-records")
+          repo = shelf["repository"].removeprefix("https://github.com/").rstrip("/")
+          commit = json.load(open("catalog.json"))["shelves"]["ufo-records"]["commit"]
+          print(f"repo={repo}")
+          print(f"commit={commit}")
+          EOF
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.stacks.outputs.repo }}
+          ref: ${{ steps.stacks.outputs.commit }}
+          path: stacks
+      - name: Check the cards against the records
+        run: library catalog check . --stacks ufo-records=stacks
