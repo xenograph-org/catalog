@@ -123,7 +123,7 @@ shelves:
       The pages at /records/<id>/: a forwarding page to the record's room for every live record without a page of its
       own on the front desk, the notice of withdrawn records and the forwarders of merged ones. Built, never edited.
     limit: {mb: 1000, alarm_mb: 700}
-    status: planned
+    status: open
   - name: xenograph-org.github.io
     kind: front
     holds: >-
