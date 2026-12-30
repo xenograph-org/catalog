@@ -1,69 +1,69 @@
 {
  "address_shards": 256,
  "by_status": {
-  "live": 69955,
+  "live": 70430,
   "merged": 143,
   "withdrawn": 40
  },
  "by_type": {
-  "analysis": 20567,
+  "analysis": 20672,
   "claim": 39,
   "collection": 22,
-  "context": 149,
-  "document": 17538,
-  "event": 1444,
+  "context": 159,
+  "document": 17716,
+  "event": 1460,
   "link": 13,
-  "person": 5604,
+  "person": 5735,
   "picture": 733,
-  "report": 23822,
+  "report": 23857,
   "source": 16,
   "topic": 8
  },
  "card_shards": 256,
- "cards": 70138,
+ "cards": 70613,
  "format": 1,
  "shelves": {
   "api": {
    "estimated": true,
    "kind": "generated",
-   "mb": 314.8,
-   "records": 69955
+   "mb": 316.9,
+   "records": 70430
   },
   "data": {
    "estimated": true,
    "kind": "generated",
-   "mb": 213.4,
-   "records": 69955
+   "mb": 214.8,
+   "records": 70430
   },
   "records": {
    "estimated": true,
    "kind": "generated",
-   "mb": 53.2,
-   "records": 69955
+   "mb": 53.5,
+   "records": 70430
   },
   "ufo-1940s": {
    "estimated": true,
    "kind": "room",
    "mb": 89.4,
-   "records": 3075
+   "records": 3074
   },
   "ufo-1950-1953": {
    "estimated": true,
    "kind": "room",
-   "mb": 340.5,
-   "records": 9111
+   "mb": 342.1,
+   "records": 9167
   },
   "ufo-1954-1959": {
    "estimated": true,
    "kind": "room",
-   "mb": 320.2,
-   "records": 11390
+   "mb": 320.1,
+   "records": 11389
   },
   "ufo-1960-1965": {
    "estimated": true,
    "kind": "room",
-   "mb": 288.1,
-   "records": 10866
+   "mb": 288.0,
+   "records": 10864
   },
   "ufo-1966-1969": {
    "estimated": true,
@@ -74,14 +74,14 @@
   "ufo-1970-1999": {
    "estimated": true,
    "kind": "room",
-   "mb": 370.8,
-   "records": 13458
+   "mb": 382.5,
+   "records": 13867
   },
   "ufo-2000s": {
    "estimated": true,
    "kind": "room",
-   "mb": 276.2,
-   "records": 9650
+   "mb": 276.7,
+   "records": 9659
   },
   "ufo-early": {
    "estimated": true,
@@ -90,17 +90,17 @@
    "records": 466
   },
   "ufo-records": {
-   "commit": "9261b968ced54e0781910960ef2d0887d042642b",
-   "files": 73864,
+   "commit": "0415363497ecb6c0c512dd1c4f99353425af7d13",
+   "files": 74371,
    "kind": "stacks",
-   "mb": 345.7,
-   "records": 69955
+   "mb": 347.0,
+   "records": 70430
   },
   "ufo-shared": {
    "estimated": true,
    "kind": "room",
-   "mb": 33.7,
-   "records": 918
+   "mb": 33.8,
+   "records": 923
   }
  },
  "toolkit": "0.2.6"
