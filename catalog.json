@@ -44,56 +44,56 @@
   "ufo-1940s": {
    "estimated": true,
    "kind": "room",
-   "mb": 88.6,
-   "records": 3040
+   "mb": 88.7,
+   "records": 3046
   },
   "ufo-1950-1953": {
    "estimated": true,
    "kind": "room",
    "mb": 338.9,
-   "records": 9043
+   "records": 9045
   },
   "ufo-1954-1959": {
    "estimated": true,
    "kind": "room",
-   "mb": 317.3,
-   "records": 11289
+   "mb": 317.4,
+   "records": 11296
   },
   "ufo-1960-1965": {
    "estimated": true,
    "kind": "room",
-   "mb": 287.3,
-   "records": 10839
+   "mb": 287.2,
+   "records": 10838
   },
   "ufo-1966-1969": {
    "estimated": true,
    "kind": "room",
    "mb": 297.5,
-   "records": 10938
+   "records": 10936
   },
   "ufo-1970-1999": {
    "estimated": true,
    "kind": "room",
-   "mb": 361.0,
-   "records": 13091
+   "mb": 360.8,
+   "records": 13082
   },
   "ufo-2000s": {
    "estimated": true,
    "kind": "room",
-   "mb": 275.5,
-   "records": 9625
+   "mb": 275.4,
+   "records": 9620
   },
   "ufo-early": {
    "estimated": true,
    "kind": "room",
    "mb": 13.9,
-   "records": 464
+   "records": 466
   },
   "ufo-records": {
-   "commit": "44be265587fdce0c1f65f0947dcb8b23fa76d7e6",
+   "commit": "9e67226192d55bc938abf5b3573201aaf8afac30",
    "files": 73114,
    "kind": "stacks",
-   "mb": 343.6,
+   "mb": 343.8,
    "records": 69239
   },
   "ufo-shared": {
