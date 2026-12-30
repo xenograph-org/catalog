@@ -1,7 +1,7 @@
 {
  "address_shards": 256,
  "by_status": {
-  "live": 67796,
+  "live": 68062,
   "merged": 143,
   "withdrawn": 27
  },
@@ -10,7 +10,7 @@
   "claim": 39,
   "collection": 22,
   "context": 133,
-  "document": 15836,
+  "document": 16102,
   "event": 1427,
   "link": 12,
   "person": 5391,
@@ -20,26 +20,26 @@
   "topic": 8
  },
  "card_shards": 256,
- "cards": 67966,
+ "cards": 68232,
  "format": 1,
  "shelves": {
   "api": {
    "estimated": true,
    "kind": "generated",
-   "mb": 305.1,
-   "records": 67796
+   "mb": 306.3,
+   "records": 68062
   },
   "data": {
    "estimated": true,
    "kind": "generated",
-   "mb": 206.8,
-   "records": 67796
+   "mb": 207.6,
+   "records": 68062
   },
   "records": {
    "estimated": true,
    "kind": "generated",
-   "mb": 51.5,
-   "records": 67796
+   "mb": 51.7,
+   "records": 68062
   },
   "ufo-1940s": {
    "estimated": true,
@@ -68,14 +68,14 @@
   "ufo-1966-1969": {
    "estimated": true,
    "kind": "room",
-   "mb": 296.5,
-   "records": 10891
+   "mb": 297.5,
+   "records": 10938
   },
   "ufo-1970-1999": {
    "estimated": true,
    "kind": "room",
-   "mb": 337.6,
-   "records": 12031
+   "mb": 342.4,
+   "records": 12250
   },
   "ufo-2000s": {
    "estimated": true,
@@ -90,11 +90,11 @@
    "records": 464
   },
   "ufo-records": {
-   "commit": "366786c8a8155a0583b059f5a83b958fd35a4605",
-   "files": 71671,
+   "commit": "8a215a03955af766ca61e4cc90b76791ca7d274b",
+   "files": 71937,
    "kind": "stacks",
-   "mb": 340.5,
-   "records": 67796
+   "mb": 341.1,
+   "records": 68062
   },
   "ufo-shared": {
    "estimated": true,
